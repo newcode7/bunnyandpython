@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bunny Hop - Player Login</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-card {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .input-group {
+            margin: 20px 0;
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--tile-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            outline: none;
+        }
+        .input-group input:focus {
+            border-color: var(--tile-active);
+        }
+        .btn-primary {
+            width: 100%;
+            background-color: var(--tile-active);
+            color: white;
+            font-weight: bold;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+        .admin-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        .admin-link:hover { opacity: 1; text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <h1>Welcome Hop! 🐰</h1>
+        <p>Enter your nickname to start playing.</p>
+
+        <form id="login-form">
+            <div class="input-group">
+                <label for="player-name">Player Nickname</label>
+                <input type="text" id="player-name" placeholder="e.g. Hopper123" required>
+            </div>
+            <button type="submit" class="btn-primary">Start Game</button>
+        </form>
+
+        <a href="admin.html" class="admin-link">⚙️ Go to Admin Panel</a>
+    </div>
+
+    <script src="storage.js"></script>
+    <script>
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('player-name').value.trim();
+            if (name) {
+                setActivePlayer(name);
+                window.location.href = 'index.html'; // Redirect to game
+            }
+        });
+    </script>
+</body>
+</html>

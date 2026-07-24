@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bunny Hop Python-Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Bunny Hop!</h1>
+    <p id="player-greeting">Answer the Python programming questions correctly to get the bunny to Tile 6.</p>
+
+    <div class="board" id="board">
+        <div class="bunny" id="bunny"></div>
+        <div class="tile">1</div>
+        <div class="tile">2</div>
+        <div class="tile">3</div>
+        <div class="tile">4</div>
+        <div class="tile">5</div>
+        <div class="tile">6</div>
+    </div>
+
+    <div class="quiz-container">
+        <div id="quiz-box">
+            <div class="question" id="question-text">Loading question...</div>
+            <div class="options" id="options-container"></div>
+        </div>
+        <div class="status-msg" id="status-message"></div>
+        <button class="restart-btn" id="restart-button" onclick="resetGame()">Play Again</button>
+    </div>
+
+    <!-- Load storage logic FIRST, then game logic -->
+    <script src="storage.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

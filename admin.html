@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bunny Hop - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin-container {
+            width: 100%;
+            max-width: 700px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid var(--tile-color);
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        .q-list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid var(--tile-color);
+        }
+        .del-btn {
+            background: #ffb7b2;
+            color: #4a4a4a;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-container">
+        <div class="nav-bar">
+            <h2>⚙️ Quiz Admin Panel</h2>
+            <a href="login.html" style="color: var(--tile-active); text-decoration: none; font-weight: bold;">← Back to Portal</a>
+        </div>
+
+        <!-- Add Question Form -->
+        <h3>Add New Question</h3>
+        <form id="add-q-form">
+            <div class="form-group">
+                <label>Question Text</label>
+                <input type="text" id="q-text" placeholder="e.g. What does len() do?" required>
+            </div>
+            <div class="form-group">
+                <label>Option 1</label>
+                <input type="text" id="opt-0" required>
+            </div>
+            <div class="form-group">
+                <label>Option 2</label>
+                <input type="text" id="opt-1" required>
+            </div>
+            <div class="form-group">
+                <label>Option 3</label>
+                <input type="text" id="opt-2" required>
+            </div>
+            <div class="form-group">
+                <label>Option 4</label>
+                <input type="text" id="opt-3" required>
+            </div>
+            <div class="form-group">
+                <label>Correct Option Index</label>
+                <select id="correct-idx">
+                    <option value="0">Option 1</option>
+                    <option value="1">Option 2</option>
+                    <option value="2">Option 3</option>
+                    <option value="3">Option 4</option>
+                </select>
+            </div>
+            <button type="submit" style="background: var(--tile-active); color: white; width: 100%; font-weight: bold;">Add Question</button>
+        </form>
+
+        <hr style="margin: 30px 0; border: 0; border-top: 1px solid var(--tile-color);">
+
+        <h3>Current Questions Pool</h3>
+        <div id="questions-list"></div>
+    </div>
+
+    <script src="storage.js"></script>
+    <script>
+        const form = document.getElementById('add-q-form');
+        const qListContainer = document.getElementById('questions-list');
+
+        function renderList() {
+            const questions = getQuestions();
+            qListContainer.innerHTML = "";
+            questions.forEach((q, index) => {
+                const item = document.createElement('div');
+                item.className = 'q-list-item';
+                item.innerHTML = `
+                    <div>
+                        <strong>${index + 1}. ${q.q}</strong><br>
+                        <small style="color: #777">Answer: ${q.options[q.correct]}</small>
+                    </div>
+                    <button class="del-btn" onclick="deleteQuestion(${index})">Delete</button>
+                `;
+                qListContainer.appendChild(item);
+            });
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const questions = getQuestions();
+            const newQ = {
+                id: Date.now(),
+                q: document.getElementById('q-text').value,
+                options: [
+                    document.getElementById('opt-0').value,
+                    document.getElementById('opt-1').value,
+                    document.getElementById('opt-2').value,
+                    document.getElementById('opt-3').value
+                ],
+                correct: parseInt(document.getElementById('correct-idx').value)
+            };
+            questions.push(newQ);
+            saveQuestions(questions);
+            form.reset();
+            renderList();
+        });
+
+        function deleteQuestion(index) {
+            const questions = getQuestions();
+            questions.splice(index, 1);
+            saveQuestions(questions);
+            renderList();
+        }
+
+        renderList();
+    </script>
+</body>
+</html>

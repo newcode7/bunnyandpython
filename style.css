@@ -1,0 +1,144 @@
+:root {
+    --bg-color: #f4f7f6;
+    --tile-color: #e0e5e5;
+    --tile-active: #a3b899;
+    --bunny-color: #ffb7b2;
+    --text-color: #4a4a4a;
+    --card-bg: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+/* Game Board Layout */
+.board {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    width: 100%;
+    max-width: 700px;
+    height: 150px;
+    margin: 40px 0;
+    position: relative;
+    padding: 0 10px;
+}
+
+.tile {
+    width: 70px;
+    height: 25px;
+    background-color: var(--tile-color);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.tile.active {
+    background-color: var(--tile-active);
+    color: white;
+}
+
+/* Simple Aesthetic Bunny */
+.bunny {
+    width: 40px;
+    height: 40px;
+    background-color: var(--bunny-color);
+    border-radius: 50% 50% 40% 40%;
+    position: absolute;
+    bottom: 35px;
+    left: 0;
+    transition: left 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), bottom 0.25s ease-in-out;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Bunny Ears */
+.bunny::before, .bunny::after {
+    content: '';
+    position: absolute;
+    top: -15px;
+    width: 10px;
+    height: 20px;
+    background-color: var(--bunny-color);
+    border-radius: 10px 10px 0 0;
+}
+
+.bunny::before { left: 6px; }
+.bunny::after { right: 6px; }
+
+/* Quiz Card */
+.quiz-container {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+.question {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+button {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    border: 2px solid transparent;
+    padding: 12px 20px;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+button:hover {
+    border-color: var(--tile-active);
+    background-color: #fff;
+}
+
+.status-msg {
+    margin-top: 15px;
+    font-weight: 500;
+    min-height: 24px;
+}
+
+.restart-btn {
+    background-color: var(--tile-active);
+    color: white;
+    text-align: center;
+    font-weight: bold;
+    display: none;
+    margin: 20px auto 0 auto;
+}
+
+.restart-btn:hover {
+    background-color: #8fa385;
+}
